@@ -1,0 +1,13 @@
+<resources>
+    <!-- AppCompat's original Material (MD1) theme; deliberately no Material 2/3 widgets. -->
+    <style name="Theme.Kmt" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#000094</item>
+        <item name="colorPrimaryDark">#000068</item>
+        <item name="colorAccent">#FFC107</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#000068</item>
+        <item name="android:navigationBarColor">#000068</item>
+        <item name="android:windowBackground">#FAFAFA</item>
+    </style>
+</resources>
