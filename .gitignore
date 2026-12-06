@@ -1,0 +1,11 @@
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+**/bin/
+**/obj/
+**/publish/
+.vs/
+artifacts/
+dist/

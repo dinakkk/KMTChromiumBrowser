@@ -1,0 +1,43 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#FAFAFA">
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar" android:layout_width="match_parent"
+        android:layout_height="56dp" android:background="?attr/colorPrimary"
+        android:elevation="4dp" android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+        <EditText android:id="@+id/address" android:layout_width="match_parent"
+            android:layout_height="40dp" android:layout_marginEnd="8dp"
+            android:background="@drawable/address_background" android:paddingStart="12dp"
+            android:fontFamily="sans-serif"
+            android:paddingEnd="12dp" android:textColor="#212121"
+            android:textColorHint="#757575" android:textSize="16sp"
+            android:singleLine="true" android:selectAllOnFocus="true"
+            android:inputType="textUri" android:imeOptions="actionGo"
+            android:hint="網址或搜尋官網" android:contentDescription="網址或搜尋官網" />
+    </androidx.appcompat.widget.Toolbar>
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="3dp"
+        android:progressTint="#FFC107" android:progressBackgroundTint="#E0E0E0"
+        android:visibility="invisible" />
+    <WebView android:id="@+id/web_view" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" />
+    <TextView android:id="@+id/status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="12dp"
+        android:textColor="#B71C1C" android:visibility="gone"
+        android:accessibilityLiveRegion="polite" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:background="#FFFFFF" android:elevation="8dp">
+        <ImageButton android:id="@+id/back" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:src="@drawable/ic_back"
+            android:background="?attr/selectableItemBackground" android:contentDescription="上一頁" />
+        <ImageButton android:id="@+id/forward" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:src="@drawable/ic_forward"
+            android:background="?attr/selectableItemBackground" android:contentDescription="下一頁" />
+        <ImageButton android:id="@+id/home" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:src="@drawable/ic_home"
+            android:background="?attr/selectableItemBackground" android:contentDescription="首頁" />
+        <ImageButton android:id="@+id/reload" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:src="@drawable/ic_reload"
+            android:background="?attr/selectableItemBackground" android:contentDescription="重新載入" />
+    </LinearLayout>
+</LinearLayout>

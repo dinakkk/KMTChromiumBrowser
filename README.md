@@ -1,119 +1,90 @@
-# KMT Chromium Browser (中華民國國民革命主題瀏覽器)
+# KMT Chromium Browser（中華民國國民瀏覽器）
 
-[![Android CI](https://img.shields.io/badge/Build-GitHub_Actions-2088FF?logo=github-actions&logoColor=white)](#)
-[![API](https://img.shields.io/badge/API-24%2B%20(Android%207.0%2B)-3DDC84?logo=android&logoColor=white)](#)
-[![Target SDK](https://img.shields.io/badge/Target_SDK-34%20(Android%2014)-000095)](#)
-[![Engine](https://img.shields.io/badge/Engine-Chromium%20Blink%20%2F%20V8-4285F4?logo=google-chrome&logoColor=white)](#)
-[![Java](https://img.shields.io/badge/JDK-17-ED8B00?logo=openjdk&logoColor=white)](#)
+輕量的 Android / Windows 11 主題瀏覽器。保留青天白日旗、孫中山肖像與「天下為公」，介面採用 Material Design 1 的深藍工具列、琥珀色強調色、2dp 圓角卡片、浮動標籤與點按回饋。
 
-**KMT Chromium Browser** 是一款基於 Android 系統級 Chromium (`Android System WebView` / `Trichrome`) 渲染引擎構建的輕量級客製化瀏覽器。本專案將現代極簡的 Chromium 瀏覽器介面與「青天白日、天下為公」視覺主題深度融合，內建離線高清向量資源與專屬站內檢索接口，提供極速、低記憶體佔用的網頁瀏覽體驗。
+## 下載與版本
 
----
+目前版本為 **v4.1.0**。首頁背景為國民黨藍（#000094），白日標誌持續旋轉，每 16 秒一圈。
 
-## ✨ 核心特性 (Features)
+| 平台 | 下載 | 使用方式 |
+| --- | --- | --- |
+| Android 6+ 通用包 | [KMT-Android-universal.apk](https://github.com/dinakkk/KMTChromiumBrowser/releases/download/v4.1.0/KMT-Android-universal.apk) | 安裝 APK，支援 ARMv7 / ARM64 / x86_64 |
+| Windows 11 x64 | [KMT-Windows11-x64.zip](https://github.com/dinakkk/KMTChromiumBrowser/releases/download/v4.1.0/KMT-Windows11-x64.zip) | 完整解壓後執行 KmtBrowser.exe |
+| Windows 11 ARM64 | [KMT-Windows11-ARM64.zip](https://github.com/dinakkk/KMTChromiumBrowser/releases/download/v4.1.0/KMT-Windows11-ARM64.zip) | 完整解壓後執行 KmtBrowser.exe |
 
-* **標準青天白日動態旗面背景**：
-  * 內嵌標準 `3:2` 比例之《中華民國海軍艦艏旗 / 中國國民黨黨旗》（青天白日旗）純向量 SVG 圖形。
-  * 採用獨立圖層封裝十二道白日芒，透過硬體加速 CSS Keyframes 實現圍繞圓心順時針勻速自轉之動態視覺效果。
-* **國父孫中山先生紀念肖像與專屬圖示**：
-  * 本地封裝高清彩色孫中山先生肖像，作為首頁核心徽章、搜尋欄左側引擎圖示以及系統桌面啟動器圖示（`ic_launcher`），支援無網路環境下瞬間載入。
-* **「天下為公」書法牌匾與三民主義副標**：
-  * 首頁配置金邊深藍漸層之「天下為公」繁體書法牌匾，並輔以紅底白字「民族 ・ 民權 ・ 民生」徽章式副標題。
-* **中國國民黨官網直連檢索**：
-  * 首頁搜尋框與頂部 Chromium 風格多功能網址列（Omnibox）預設對接中國國民黨全球資訊網檢索接口（`https://www.kmt.org.tw/search?q=`），支援關鍵字自動 URL 編碼與智慧網址判斷。
-* **沉浸式系統狀態列與導航列同步**：
-  * 透過原生 Window API 將 Android 狀態列（Status Bar）與底部導航列（Navigation Bar）統一渲染為標準海軍深藍（`#000095`）。
+查看 [v4.1.0 Release 與更新說明](https://github.com/dinakkk/KMTChromiumBrowser/releases/tag/v4.1.0)、[SHA-256 校驗檔](https://github.com/dinakkk/KMTChromiumBrowser/releases/download/v4.1.0/SHA256SUMS.txt) 或 [歷史版本](https://github.com/dinakkk/KMTChromiumBrowser/releases)。Android APK 使用開發測試簽章；Windows 另需系統可用的 WebView2 Runtime。
 
----
+## 平台與架構
 
-## 🛠️ 技術規格與環境支援 (Specifications)
+| 平台 | 最低版本 | 支援架構 | 網頁引擎 |
+| --- | --- | --- | --- |
+| Android | Android 6.0 / API 23 | armeabi-v7a、arm64-v8a、x86_64 | 裝置的 Android System WebView |
+| Windows | Windows 11 / Build 22000 | x64、ARM64 | Microsoft Edge WebView2 Evergreen |
 
-### 1. Android SDK 支援範圍
-| 屬性項目 | 配置數值 | 對應系統版本與說明 |
-| :--- | :--- | :--- |
-| **Application ID** | `com.chromium.kmt.browser` | 獨立套件名稱，可與其他瀏覽器共存 |
-| **Min SDK Version** | `API 24` | 最低支援 **Android 7.0 (Nougat)** 及以上裝置 |
-| **Target SDK Version** | `API 34` | 完整適配 **Android 14 (Upside Down Cake)** 權限與行為變更 |
-| **Compile SDK Version** | `API 34` | 使用 Android 14 SDK 進行編譯 |
-| **Java 語言級別** | `Java 17` | 採用 OpenJDK 17 (`VERSION_17`) 語法與字節碼標準 |
-| **Gradle 與 AGP 版本** | `Gradle 8.7` / `AGP 8.3.2` | 支援現代化 AndroidX 與非傳遞性 R 類別最佳化 |
+Android 應用沒有自行編譯的 JNI / .so，通用 APK 可在上述三種架構使用，不必下載三個 APK。網頁引擎由系統提供，架構對應的 WebView 必須可用；Android 6 的 WebView 更新與網站相容性受裝置限制，降低 minSdk 不代表能在舊系統使用最新 Chromium。
 
-### 2. Chromium 內核版本與架構解析
-本瀏覽器採用 Android 現代化的 **System WebView / Trichrome 共享內核架構**，而非將數百 MB 的靜態舊版 Chromium 二進制文件硬編碼打包於 APK 中：
+Windows 11 不提供 ARMv7 系統，因此 Windows 發佈 x64 和 ARM64。Windows 版本使用 .NET 10 WPF，發佈包內含 .NET Runtime；WebView2 Runtime 由系統另行提供，缺少時會顯示提示，不會自行安裝。下載入口：[Microsoft WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。
 
-* **渲染與腳本引擎**：底層直接調用系統內建的 **Chromium Blink 排版引擎** 與 **V8 JavaScript 引擎**。
-* **內核版本動態演進（Evergreen Kernel）**：
-  * 在 Android 7.0 ~ 9.0 裝置上，由系統中的 Chrome 或獨立的 `com.google.android.webview` 提供 Chromium 內核支援。
-  * 在 Android 10 (API 29) 及以上裝置上，基於 **Trichrome 架構**與系統 Google Play 服務連動。當使用者透過系統更新升級 `Android System WebView` 時，本瀏覽器的 Chromium 內核版本將同步升級至最新穩定版（例如 **Chromium 120 ~ 130+**），自動獲得最新的 HTML5、CSS3 Grid/Flexbox、ES6+、WebGL 2.0 支援以及零日安全漏洞修補。
-* **CPU 指令集架構相容性（ABI Support）**：
-  * 由於應用層採用純 Java/AndroidX 編寫並透過系統框架層橋接底層 Native Chromium 庫，編譯產出的 APK 為 **全架構通用包（Universal APK）**，原生完美運行於：
-    * `arm64-v8a`（主流 64 位元手機與平板）
-    * `armeabi-v7a`（舊款 32 位元 ARM 裝置）
-    * `x86_64` / `x86`（WSA、Android Studio 模擬器及 x86 平板設備）
+## 功能與流暢度調整
 
----
+- 共用離線首頁，不載入遠端字型或前端框架；首頁背景固定為國民黨藍（#000094）。
+- 保留最重要的青天白日標誌持續旋轉：16 秒一圈，以單一 128px 圖像的 CSS transform 實作，避免全螢幕動畫重繪；保留輕量卡片，移除背景模糊與重複陰影。隱藏首頁時暫停動畫。
+- Android 使用原生 AppCompat MD1 主題、56dp 工具列、48dp 導航觸控區與漣漪；Windows 使用對應配色、卡片與按鈕回饋。
+- 前進、後退、首頁、重新載入、網址／關鍵字辨識、載入進度與失敗提示。
+- Android 保留 WebView 預設快取、啟用硬體加速，背景暫停計時器，旋轉／Activity 重建時保存瀏覽狀態，結束時釋放 WebView。
+- Windows 最小化時嘗試暫停網頁，還原時恢復；關閉時釋放 WebView2，網頁程序停止後可按重新載入復原。
+- 官網站內搜尋仍使用原有的 `https://www.kmt.org.tw/search?q=`，可用性取決於外部網站。
 
-## 📂 專案目錄結構 (Directory Structure)
+這些調整降低動畫繪製與背景工作的負擔，尚未提供同機前後 FPS、CPU 或耗電量實測。整體網站速度仍取決於裝置、系統網頁引擎、網路及網站本身。
 
-```text
-ChromiumKmtBrowser/
-├── .github/workflows/
-│   └── build.yml                  # GitHub Actions 雲端自動化編譯工作流
-├── app/
-│   ├── build.gradle               # App 模組建置腳本與 AndroidX 依賴配置
-│   ├── proguard-rules.pro         # R8 / ProGuard 程式碼混淆保護規則
-│   └── src/main/
-│       ├── AndroidManifest.xml    # 應用資訊、網路權限與主 Activity 宣告
-│       ├── assets/
-│       │   ├── home.html          # 內建動態青天白日旗與搜尋首頁源碼
-│       │   ├── flag.svg           # 標準 3:2 比例之動態旋轉青天白日向量圖
-│       │   └── portrait.jpg       # 離線封裝之孫中山先生彩色肖像
-│       ├── java/com/chromium/kmt/browser/
-│       │   └── MainActivity.java  # 瀏覽器核心控制器、Omnibox 網址列與 WebView 容器
-│       └── res/
-│           └── mipmap-xxxhdpi/
-│               └── ic_launcher.png# 桌面啟動器高清圖示
-├── build.gradle                   # 根目錄 Gradle 插件版本宣告
-├── gradle.properties              # JVM 記憶體參數與 UTF-8 編碼設定
-└── settings.gradle                # Maven 倉庫源與模組引入配置
+## 編譯與測試
+
+### Android
+
+環境：JDK 17、Gradle 8.7、Android SDK 34 / Build Tools 34.0.0。AGP 8.3.2、Java 17、minSdk 23、targetSdk / compileSdk 34。
+
+```sh
+gradle testDebugUnitTest lintDebug assembleDebug
+# 連接 Android 6+ 裝置或啟動模擬器後：
+gradle connectedDebugAndroidTest
 ```
 
----
+APK：`app/build/outputs/apk/debug/app-debug.apk`。這是開發測試簽章；正式發佈請另行配置自己的 release 簽章。倉庫未包含 Gradle Wrapper，需安裝 Gradle 8.7，或使用 Actions 已固定版本的環境。
 
-## 🚀 編譯與建置指南 (Build Instructions)
+### Windows 11
 
-### 方式一：使用 GitHub Actions 雲端自動編譯（免配置本地環境）
+環境：.NET 10 SDK。用 PowerShell 執行：
 
-1. 在 GitHub 上建立一個新的儲存庫（例如 `NewKMTViaBrowser`）。
-2. 在專案解壓後的根目錄開啟終端機（Terminal / PowerShell），執行以下命令將源碼推送至 GitHub：
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: KMT Chromium Browser"
-   git branch -M main
-   git remote add origin https://github.com/你的用戶名/你的倉庫名.git
-   git push -u origin main --force
-   ```
-3. 進入 GitHub 儲存庫頂部的 **Actions** 標籤頁，等待 `Build Custom KMT Chromium Browser APK` 工作流執行完畢（顯示綠色勾號）。
-4. 點擊該次建置記錄，在頁面最下方的 **Artifacts** 區塊下載 `Chromium-KMT-Browser-APK` 壓縮包，解壓後即可獲得 `app-debug.apk` 安裝檔。
+```powershell
+dotnet run --project windows/KmtBrowser.Tests -c Release
+dotnet publish windows/KmtBrowser -c Release -r win-x64 --self-contained true -o windows/publish/win-x64
+dotnet publish windows/KmtBrowser -c Release -r win-arm64 --self-contained true -o windows/publish/win-arm64
+```
 
-### 方式二：使用本地命令列或 Android Studio 編譯
+完整複製對應的發佈資料夾，再執行 `KmtBrowser.exe`；不要只取出 exe。瀏覽資料保存在 `%LOCALAPPDATA%/KmtBrowser/WebView2`。快捷鍵：Ctrl+L 網址列、Ctrl+R / F5 重載、Alt+Left / Right 前後頁、Alt+Home 首頁、Esc 停止載入。
 
-1. **環境準備**：確保本機已安裝 **JDK 17** 與 **Android SDK (Platform 34)**。
-2. **執行編譯**：在專案根目錄開啟終端機執行：
-   ```bash
-   gradle assembleDebug
-   ```
-3. **取得安裝包**：編譯完成後，APK 檔案將生成於以下路徑：
-   ```text
-   app/build/outputs/apk/debug/app-debug.apk
-   ```
+### GitHub Actions
 
----
+`Build and test browser` 工作流包含：
 
-## ⚙️ 客製化調整說明 (Customization)
+- Android JVM 導航測試、Lint、通用 Debug APK。
+- API 23 / 34 x86_64 模擬器測試：離線首頁、背景色、旋轉動畫樣式與資源載入、Activity 重建。
+- Windows 導航測試與 x64、ARM64 自包含發佈包。
 
-* **調整背景白日旋轉速度**：
-  打開 `app/src/main/assets/home.html`，找到 `#white-sun-group` 樣式中的 `animation: rotateWhiteSun 16s linear infinite;`，將 `16s` 修改為期望的單圈秒數（數值越小轉速越快）。
-* **更換預設搜尋引擎**：
-  在 `app/src/main/assets/home.html` 與 `MainActivity.java` 中搜尋 `https://www.kmt.org.tw/search?q=`，將其替換為目標檢索服務的 Query URL 即可。
+在 Actions 對應建置的 Artifacts 下載 `KMT-Android-universal`、`KMT-Windows11-win-x64` 或 `KMT-Windows11-win-arm64`。模擬器測試不能替代 ARMv7 / ARM64 真機測試；跨架構編譯成功也不能替代 Windows ARM64 真機測試。
+
+推送 main 後，全部建置與測試成功才會自動發佈對應 VERSION 的 Release，附上同次建置的 APK、兩個 Windows 壓縮包與 SHA256SUMS.txt。既有版本的程式變更必須遞增版本，不覆蓋歷史標籤。
+
+## 後續修改流程
+
+每次修改完成，都必須更新本 README 與相應 Release 說明。程式或安裝包變更時同步遞增 VERSION、Android 與 Windows 版本號，新增 `docs/releases/v<版本>.md`，完成檢查並確認附件可下載。具體規則記錄於 [AGENTS.md](AGENTS.md)。
+
+## 目錄與客製化
+
+- `app/src/main/assets/`：兩個平台共用的首頁、旗幟、旋轉白日標誌與肖像。
+- `app/src/main/res/`：Android MD1 主題、原生佈局、圖示。
+- `app/src/main/java/com/chromium/kmt/browser/`：Android WebView 控制與導航解析。
+- `windows/KmtBrowser/`：WPF 介面、WebView2 與導航控制。
+- `.github/workflows/build.yml`：建置、測試與下載產物。
+
+修改搜尋服務時，同步調整 `home.html` 的表單與 CSP、Android `Navigation.java` 以及 Windows `Navigation.cs`。目前仍為單頁瀏覽器，沒有分頁、書籤、帳號同步或完整下載管理。
