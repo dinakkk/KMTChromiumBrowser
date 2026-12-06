@@ -7,3 +7,5 @@ local.properties
 **/obj/
 **/publish/
 .vs/
+artifacts/
+dist/

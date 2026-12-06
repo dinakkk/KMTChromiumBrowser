@@ -2,6 +2,18 @@
 
 輕量的 Android / Windows 11 主題瀏覽器。保留青天白日旗、孫中山肖像與「天下為公」，介面採用 Material Design 1 的深藍工具列、琥珀色強調色、2dp 圓角卡片、浮動標籤與點按回饋。
 
+## 下載與版本
+
+目前版本為 **v4.1.0**。首頁背景為國民黨藍（#000094），白日標誌持續旋轉，每 16 秒一圈。
+
+| 平台 | 下載 | 使用方式 |
+| --- | --- | --- |
+| Android 6+ 通用包 | [KMT-Android-universal.apk](https://github.com/dinakkk/KMTChromiumBrowser/releases/download/v4.1.0/KMT-Android-universal.apk) | 安裝 APK，支援 ARMv7 / ARM64 / x86_64 |
+| Windows 11 x64 | [KMT-Windows11-x64.zip](https://github.com/dinakkk/KMTChromiumBrowser/releases/download/v4.1.0/KMT-Windows11-x64.zip) | 完整解壓後執行 KmtBrowser.exe |
+| Windows 11 ARM64 | [KMT-Windows11-ARM64.zip](https://github.com/dinakkk/KMTChromiumBrowser/releases/download/v4.1.0/KMT-Windows11-ARM64.zip) | 完整解壓後執行 KmtBrowser.exe |
+
+查看 [v4.1.0 Release 與更新說明](https://github.com/dinakkk/KMTChromiumBrowser/releases/tag/v4.1.0)、[SHA-256 校驗檔](https://github.com/dinakkk/KMTChromiumBrowser/releases/download/v4.1.0/SHA256SUMS.txt) 或 [歷史版本](https://github.com/dinakkk/KMTChromiumBrowser/releases)。Android APK 使用開發測試簽章；Windows 另需系統可用的 WebView2 Runtime。
+
 ## 平台與架構
 
 | 平台 | 最低版本 | 支援架構 | 網頁引擎 |
@@ -56,10 +68,16 @@ dotnet publish windows/KmtBrowser -c Release -r win-arm64 --self-contained true 
 `Build and test browser` 工作流包含：
 
 - Android JVM 導航測試、Lint、通用 Debug APK。
-- API 23 / 34 x86_64 模擬器測試：離線首頁載入與 Activity 重建。
+- API 23 / 34 x86_64 模擬器測試：離線首頁、背景色、旋轉動畫樣式與資源載入、Activity 重建。
 - Windows 導航測試與 x64、ARM64 自包含發佈包。
 
 在 Actions 對應建置的 Artifacts 下載 `KMT-Android-universal`、`KMT-Windows11-win-x64` 或 `KMT-Windows11-win-arm64`。模擬器測試不能替代 ARMv7 / ARM64 真機測試；跨架構編譯成功也不能替代 Windows ARM64 真機測試。
+
+推送 main 後，全部建置與測試成功才會自動發佈對應 VERSION 的 Release，附上同次建置的 APK、兩個 Windows 壓縮包與 SHA256SUMS.txt。既有版本的程式變更必須遞增版本，不覆蓋歷史標籤。
+
+## 後續修改流程
+
+每次修改完成，都必須更新本 README 與相應 Release 說明。程式或安裝包變更時同步遞增 VERSION、Android 與 Windows 版本號，新增 `docs/releases/v<版本>.md`，完成檢查並確認附件可下載。具體規則記錄於 [AGENTS.md](AGENTS.md)。
 
 ## 目錄與客製化
 

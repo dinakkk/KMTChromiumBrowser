@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Check versions, release notes and README
+        run: python3 scripts/check_release.py
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
@@ -33,6 +35,58 @@ jobs:
           name: KMT-Android-universal
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [android, android-smoke, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: KMT-*
+          path: artifacts
+      - name: Validate and package this build
+        run: |
+          python3 scripts/check_release.py
+          python3 scripts/package_release.py
+      - name: Publish release and verify attachments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version=$(tr -d '\r\n' < VERSION)
+          tag="v$version"
+          notes="docs/releases/$tag.md"
+          title="$tag — Material Design 1 · Android 6+ / Windows 11"
+          if gh release view "$tag" --json tagName >/dev/null 2>&1; then
+            git fetch origin "refs/tags/$tag:refs/tags/$tag"
+            if ! git diff --quiet "$tag" "$GITHUB_SHA" -- app windows VERSION scripts/package_release.py; then
+              echo "Published application or packaging changed: increment VERSION before releasing."
+              exit 1
+            fi
+            if [ "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA" ]; then
+              gh release upload "$tag" dist/* --clobber
+            fi
+            gh release edit "$tag" --title "$title" --notes-file "$notes" --draft=false --latest
+          else
+            gh release create "$tag" dist/* --target "$GITHUB_SHA" --title "$title" --notes-file "$notes" --latest
+          fi
+          gh release view "$tag" --json url,isDraft,assets > dist/release.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          release = json.loads(Path("dist/release.json").read_text())
+          expected = {"KMT-Android-universal.apk", "KMT-Windows11-x64.zip", "KMT-Windows11-ARM64.zip", "SHA256SUMS.txt"}
+          assert not release["isDraft"], "Release must be public"
+          assert expected <= {asset["name"] for asset in release["assets"]}, "Release attachments are incomplete"
+          print(release["url"])
+          PY
   android-smoke:
     runs-on: ubuntu-24.04
     strategy:
