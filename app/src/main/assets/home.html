@@ -7,12 +7,14 @@
 <title>中華民國國民瀏覽器</title>
 <style>
 * { box-sizing: border-box; }
-html { height: 100%; background: #fafafa; color: #212121; font-family: Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+html { height: 100%; background: #000094; color: #fff; font-family: Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
 body { margin: 0; min-height: 100%; }
-.banner { height: 176px; background: #000094; text-align: center; padding: 24px; }
-.flag { width: 120px; height: 80px; }
+.banner { height: 208px; text-align: center; padding: 24px; }
+.flag { width: 128px; height: 128px; animation: rotate-sun 16s linear infinite; will-change: transform; }
+@keyframes rotate-sun { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+html.page-hidden .flag { animation-play-state: paused; }
 main { position: relative; width: 100%; max-width: 640px; margin: -48px auto 0; padding: 0 16px 32px; }
-.card { background: #fff; border-radius: 2px; padding: 32px 24px; box-shadow: 0 2px 5px rgba(0,0,0,.22); text-align: center; }
+.card { background: #fff; color: #212121; border-radius: 2px; padding: 32px 24px; box-shadow: 0 2px 5px rgba(0,0,0,.22); text-align: center; }
 .portrait { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
 h1 { font-size: 28px; font-weight: 400; margin: 16px 0 8px; letter-spacing: 4px; }
 .subtitle { color: #757575; font-size: 14px; line-height: 1.6; margin: 0 0 28px; }
@@ -27,13 +29,13 @@ button:after, .link:after { content: ""; position: absolute; inset: 0; backgroun
 button:active:after, .link:active:after { opacity: .12; }
 button:focus-visible, .link:focus-visible { outline: 2px solid #000094; outline-offset: 3px; }
 .links { padding-top: 24px; text-align: center; }
-.link { display: inline-block; padding: 15px 16px; color: #000094; }
-footer { text-align: center; font-size: 12px; color: #757575; padding: 24px 0 0; line-height: 1.8; }
+.link { display: inline-block; padding: 15px 16px; color: #fff; }
+footer { text-align: center; font-size: 12px; color: #C5CAE9; padding: 24px 0 0; line-height: 1.8; }
 @media (max-width: 360px) { .card { padding: 24px 16px; } button { padding: 0 12px; margin-left: 8px; } }
 </style>
 </head>
 <body>
-<div class="banner"><img class="flag" src="flag.svg" alt="青天白日旗" width="120" height="80"></div>
+<div class="banner"><img class="flag" src="sun.svg" alt="持續旋轉的青天白日標誌" width="128" height="128"></div>
 <main>
   <section class="card" aria-label="搜尋首頁">
     <img class="portrait" src="portrait.jpg" alt="孫中山先生" width="72" height="72">
@@ -48,5 +50,6 @@ footer { text-align: center; font-size: 12px; color: #757575; padding: 24px 0 0;
   <nav class="links"><a class="link" href="https://www.kmt.org.tw/">中國國民黨全球資訊網 ↗</a></nav>
   <footer>中華民國國民瀏覽器</footer>
 </main>
+<script src="home.js"></script>
 </body>
 </html>

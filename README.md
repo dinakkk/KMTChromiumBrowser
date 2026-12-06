@@ -15,15 +15,15 @@ Windows 11 不提供 ARMv7 系統，因此 Windows 發佈 x64 和 ARM64。Window
 
 ## 功能與流暢度調整
 
-- 共用離線首頁，不載入遠端字型、前端框架或首頁腳本。
-- 移除全螢幕持續旋轉、背景模糊與重複陰影，僅保留靜態旗幟與輕量卡片。
+- 共用離線首頁，不載入遠端字型或前端框架；首頁背景固定為國民黨藍（#000094）。
+- 保留最重要的青天白日標誌持續旋轉：16 秒一圈，以單一 128px 圖像的 CSS transform 實作，避免全螢幕動畫重繪；保留輕量卡片，移除背景模糊與重複陰影。隱藏首頁時暫停動畫。
 - Android 使用原生 AppCompat MD1 主題、56dp 工具列、48dp 導航觸控區與漣漪；Windows 使用對應配色、卡片與按鈕回饋。
 - 前進、後退、首頁、重新載入、網址／關鍵字辨識、載入進度與失敗提示。
 - Android 保留 WebView 預設快取、啟用硬體加速，背景暫停計時器，旋轉／Activity 重建時保存瀏覽狀態，結束時釋放 WebView。
 - Windows 最小化時嘗試暫停網頁，還原時恢復；關閉時釋放 WebView2，網頁程序停止後可按重新載入復原。
 - 官網站內搜尋仍使用原有的 `https://www.kmt.org.tw/search?q=`，可用性取決於外部網站。
 
-這些調整減少首頁持續繪製與背景工作，尚未提供同機前後 FPS、CPU 或耗電量實測。整體網站速度仍取決於裝置、系統網頁引擎、網路及網站本身。
+這些調整降低動畫繪製與背景工作的負擔，尚未提供同機前後 FPS、CPU 或耗電量實測。整體網站速度仍取決於裝置、系統網頁引擎、網路及網站本身。
 
 ## 編譯與測試
 
@@ -63,7 +63,7 @@ dotnet publish windows/KmtBrowser -c Release -r win-arm64 --self-contained true 
 
 ## 目錄與客製化
 
-- `app/src/main/assets/`：兩個平台共用的首頁、靜態 SVG 旗幟、肖像。
+- `app/src/main/assets/`：兩個平台共用的首頁、旗幟、旋轉白日標誌與肖像。
 - `app/src/main/res/`：Android MD1 主題、原生佈局、圖示。
 - `app/src/main/java/com/chromium/kmt/browser/`：Android WebView 控制與導航解析。
 - `windows/KmtBrowser/`：WPF 介面、WebView2 與導航控制。
